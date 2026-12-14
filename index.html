@@ -1,136 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Marta & Pietro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marta &amp; Pietro</title>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
 html,body{
-width:100%;
-height:100%;
-overflow:hidden;
-font-family:Georgia,serif;
-background:#000;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Georgia,serif;
+  background:#000;
 }
 
-#intro,#finale{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background-size:cover;
-background-position:center;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-}
-
+/* Immagine iniziale */
 #intro{
-background-image:url("intro.jpg");
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
 }
 
+#poster{
+  position:relative;
+  width:min(100vw,66.7101vh);
+  height:min(100vh,149.9023vw);
+  flex:none;
+}
+
+#poster img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+}
+
+/* Pulsanti cliccabili */
+.hotspot{
+  position:absolute;
+  display:block;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+#btnPartecipazione{
+  left:20%;
+  top:70%;
+  width:60%;
+  height:9.5%;
+}
+
+#btnFoto{
+  left:15%;
+  top:82%;
+  width:70%;
+  height:10.5%;
+}
+
+.hotspot:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:3px;
+  border-radius:20px;
+}
+
+/* Schermata finale */
 #finale{
-background-image:url("finale.jpg");
-display:none;
+  position:fixed;
+  inset:0;
+  background-image:url("finale.jpg");
+  background-size:cover;
+  background-position:center;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
 }
 
+/* Video */
 video{
-display:none;
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-object-fit:contain;
-background:#000;
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
 }
 
 #testoFinale{
-opacity:0;
-transition:2s;
-text-align:center;
-color:white;
-text-shadow:0 0 20px rgba(0,0,0,.8);
+  opacity:0;
+  transition:2s;
+  text-align:center;
+  color:white;
+  text-shadow:0 0 20px rgba(0,0,0,.8);
+  padding:20px;
 }
 
 #testoFinale h1{
-font-size:52px;
-letter-spacing:3px;
-margin-bottom:15px;
+  font-size:clamp(30px,5vw,52px);
+  letter-spacing:3px;
+  margin-bottom:15px;
 }
 
 #testoFinale h2{
-font-size:28px;
-font-weight:300;
-letter-spacing:2px;
+  font-size:clamp(18px,3vw,28px);
+  font-weight:300;
+  letter-spacing:2px;
 }
-
 </style>
 </head>
 
 <body>
 
-<div id="intro" onclick="avviaVideo()" style="cursor:pointer;">
+<div id="intro">
+  <div id="poster">
+
+    <img src="intro.jpg" alt="Marta e Pietro – 25 giugno 2027">
+
+    <!-- Primo pulsante: apre il video -->
+    <button
+      id="btnPartecipazione"
+      class="hotspot"
+      type="button"
+      aria-label="Riguarda la nostra partecipazione"
+      onclick="avviaVideo()">
+    </button>
+
+    <!-- Secondo pulsante: apre la cartella Google Drive -->
+    <a
+      id="btnFoto"
+      class="hotspot"
+      href="https://drive.google.com/drive/folders/1S9vl_kpJYobhsSfJAmK6dhdws3o6Z5My?usp=sharing"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Guarda le foto del nostro matrimonio">
+    </a>
+
+  </div>
 </div>
 
 <video id="video" playsinline controls>
-
-<source src="https://res.cloudinary.com/sddyugpi/video/upload/v1784818143/partecipazione_2_e62fel.mp4">
-
+  <source src="https://res.cloudinary.com/sddyugpi/video/upload/v1784818143/partecipazione_2_e62fel.mp4" type="video/mp4">
 </video>
 
 <div id="finale">
-
-<div id="testoFinale">
-
-<h1>25 GIUGNO 2027</h1>
-
-<h2>RIFUGIO SALEI - PASSO SELLA</h2>
-
-</div>
-
+  <div id="testoFinale">
+    <h1>25 GIUGNO 2027</h1>
+    <h2>RIFUGIO SALEI - PASSO SELLA</h2>
+  </div>
 </div>
 
 <script>
-
 const video=document.getElementById("video");
 
 function avviaVideo(){
+  document.getElementById("intro").style.display="none";
+  video.style.display="block";
 
-document.getElementById("intro").style.display="none";
-
-video.style.display="block";
-
-video.play();
-
+  video.play().catch(()=>{
+    video.controls=true;
+    alert("Tocca il tasto Play per avviare il video.");
+  });
 }
 
 video.onended=function(){
+  video.style.display="none";
+  document.getElementById("finale").style.display="flex";
 
-video.style.display="none";
-
-document.getElementById("finale").style.display="flex";
-
-// aspetta 2 secondi prima di mostrare la scritta
-setTimeout(function(){
-
-document.getElementById("testoFinale").style.opacity="1";
-
-},2000);
-
-}
-
+  setTimeout(function(){
+    document.getElementById("testoFinale").style.opacity="1";
+  },2000);
+};
 </script>
 
 </body>
